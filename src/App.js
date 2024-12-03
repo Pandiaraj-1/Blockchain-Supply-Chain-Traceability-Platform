@@ -7,6 +7,9 @@ import CreateBatch from './components/pages/CreateBatch'
 import Dashboard from './components/pages/Dashboard';
 import NotFound from './components/pages/Notfound';
 import Checkpoint from './components/pages/Checkpoint';
+import Delivery from './components/pages/Delivery';
+import BatchList from './components/pages/BatchList';
+import BatchDetail from './components/pages/BatchDetail';
 
 function App() {
 
@@ -18,7 +21,10 @@ function App() {
       <Routes>
         <Route path='/' element={<Dashboard/>}/>
         <Route path='/create-batch' element={<CreateBatch/>}/>
+        <Route path='/batch-list' element={<BatchList/>}/>
+        <Route path='/batch/:batchNumber' element={<BatchDetail/>}/>
         <Route path='/checkpoint' element={<Checkpoint/>}/>
+        <Route path='/delivery' element={<Delivery/>}/>
         <Route path='/login' element={<LoginPage/>}/>
         <Route path='*' element={<NotFound/>}/>
       </Routes>
