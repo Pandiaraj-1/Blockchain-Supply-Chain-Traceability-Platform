@@ -5,8 +5,9 @@ const QRScanner = () => {
     const [url, setUrl] = useState('na')
   useEffect(() => {
     const qrCodeSuccessCallback = (decodedText, decodedResult) => {
-        setUrl(url)
+
       console.log("Decoded QR Code:", decodedText);
+      setUrl(decodedText)
       // Do something with the decoded text (e.g., display it, save it, etc.)
     };
 
