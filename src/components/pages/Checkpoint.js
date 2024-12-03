@@ -3,8 +3,8 @@ import QRCodeReader from '../qr/Qr'
 
 function Checkpoint() {
   return (
-    <div>
-        <h1>Checkpoint</h1>
+    <div className='text-center'>
+        <h1 className='my-2 text-primary'>Checkpoint</h1>
         <QRCodeReader/>
     </div>
   )
