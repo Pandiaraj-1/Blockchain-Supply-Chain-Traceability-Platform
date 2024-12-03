@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Html5QrcodeScanner } from "html5-qrcode";
+import { useNavigate } from "react-router-dom";
 
 const QRScanner = () => {
-    const [url, setUrl] = useState('na')
+    const [url, setUrl] = useState(null)
+    const navPage = useNavigate()
   useEffect(() => {
     const qrCodeSuccessCallback = (decodedText, decodedResult) => {
 
@@ -12,6 +14,7 @@ const QRScanner = () => {
     };
 
     const qrCodeErrorCallback = (errorMessage) => {
+        setUrl(null)
       console.log("Error scanning QR Code: ", errorMessage);
       // Handle errors here
     };
@@ -32,7 +35,7 @@ const QRScanner = () => {
   return (
     <div>
       <h3>Scan a QR Code</h3>
-      <p>decoded: {url}</p>
+      <button className="btn btn-primary m-2" disabled={!url} onClick={()=>window.open(url)}>Open URL</button>
       <div id="qr-reader" style={{ width: "100%" }}></div>
     </div>
   );
