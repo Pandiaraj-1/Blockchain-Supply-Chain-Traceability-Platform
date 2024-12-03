@@ -30,7 +30,6 @@ const QRScanner = () => {
   return (
     <div className="mt-5">
       <h3>Scan the container's QR code</h3>
-      <button className="btn btn-primary m-2" disabled={!url} onClick={()=>window.open(url)}>Open URL</button>
       <div id="qr-reader" style={{ width: "100%" }}></div>
     </div>
   );
