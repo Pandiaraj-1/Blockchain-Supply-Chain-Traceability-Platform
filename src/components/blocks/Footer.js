@@ -7,7 +7,7 @@ const Footer = () => {
             <div className="container text-center">
                 <div className="mb-3">
                 {/* <img src={Logo} alt="MR Sons Logo" style={{height: '100px'}}/> */}
-                    <span className="placeholder bg-secondary text-white p-2 rounded">
+                    <span className="placeholder bg-primary text-dark p-2 rounded">
                         Drug Tracker
                     </span>
                 </div>

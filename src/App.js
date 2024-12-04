@@ -4,33 +4,68 @@ import './css/App.css';
 import Footer from './components/blocks/Footer';
 import LoginPage from './components/pages/Login';
 import CreateBatch from './components/pages/CreateBatch'
-import Dashboard from './components/pages/Dashboard';
 import NotFound from './components/pages/Notfound';
 import Checkpoint from './components/pages/Checkpoint';
-import Delivery from './components/pages/Delivery';
 import BatchList from './components/pages/BatchList';
 import BatchDetail from './components/pages/BatchDetail';
+import ContainerDetail from './components/pages/ContainerDetail';
+import CreateUser from './components/pages/CreateUser';
+import UserList from './components/pages/UserList';
+import UserDetail from './components/pages/UserDetail';
+import DeviceList from './components/pages/DeviceList';
+import DeviceDetail from './components/pages/DeviceDetailss';
+import { useContext } from 'react';
+import { Dcontext } from './context/DataContext';
+import LoadingPage from './components/pages/Loading';
+import AccessDenied from './components/pages/AccessDenied';
 
 function App() {
 
+  const {isAuth, isAdmin, isManufacturer, isCheckpoint1, isCheckpoint2} = useContext(Dcontext)
+
+
+  if(isAuth===null&&isAdmin===null){
+    return(
+      <div>
+        <Header/>
+        <LoadingPage/>
+        <Footer/>
+      </div>
+    )
+  }
+  else{
+    return (
+      <div className='container-fluid p-0'>
+        <Header/>
+        <Routes>
+          <Route path='/login' element={<LoginPage/>}/>
+
+          <Route path='/' element={isAuth?<BatchList/>:<LoginPage/>}/>
+          <Route path='/batch-list' element={isAuth?<BatchList/>:<LoginPage/>}/>
+          <Route path='/batch/:batchNumber' element={isAuth?<BatchDetail/>:<LoadingPage/>}/>
+          <Route path='/container/:containerId' element={isAuth?<ContainerDetail/>:<LoadingPage/>}/>
+
+          <Route path='/create-batch' element={isManufacturer?<CreateBatch/>:<AccessDenied/>}/>
+
+          <Route path='/checkpoint' element={(isCheckpoint1&&isCheckpoint2)?<Checkpoint/>:<AccessDenied/>}/>
+          {/* <Route path='/checkpoint' element={<Checkpoint/>}/> */}
+
+
+          <Route path='/create-user' element={(isAuth&&isAdmin)?<CreateUser/>:<AccessDenied/>}/>
+          <Route path='/user-list' element={(isAuth&&isAdmin)?<UserList/>:<AccessDenied/>}/>
+          <Route path='/user/:userId' element={(isAuth&&isAdmin)?<UserDetail/>:<AccessDenied/>}/>
+          <Route path='/device-list' element={(isAuth&&isAdmin)?<DeviceList/>:<AccessDenied/>}/>
+          <Route path='/devices/:deviceId' element={(isAuth&&isAdmin)?<DeviceDetail/>:<AccessDenied/>}/>
+
+          <Route path='*' element={<NotFound/>}/>
+        </Routes>
+        <Footer/>
+      </div>
+    );
+  }
   
 
-  return (
-    <div className='container-fluid p-0'>
-      <Header/>
-      <Routes>
-        <Route path='/' element={<Dashboard/>}/>
-        <Route path='/create-batch' element={<CreateBatch/>}/>
-        <Route path='/batch-list' element={<BatchList/>}/>
-        <Route path='/batch/:batchNumber' element={<BatchDetail/>}/>
-        <Route path='/checkpoint' element={<Checkpoint/>}/>
-        <Route path='/delivery' element={<Delivery/>}/>
-        <Route path='/login' element={<LoginPage/>}/>
-        <Route path='*' element={<NotFound/>}/>
-      </Routes>
-      <Footer/>
-    </div>
-  );
+
 }
 
 export default App;

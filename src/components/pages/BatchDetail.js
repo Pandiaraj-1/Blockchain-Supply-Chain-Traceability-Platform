@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import LoadingPage from './Loading';
 
-// Real batch data for the receiver
 const batchData = {
   BN7890: [
     {
@@ -33,132 +33,70 @@ const batchData = {
       lockStatus: 'unlocked',
     },
   ],
-  BN7891: [
-    {
-      urn: 'URN123458',
-      batchNumber: 'BN7891',
-      drugName: 'Aspirin',
-      quantity: 1000,
-      manufacturer: 'XYZ Pharma',
-      endUser: 'Jane Doe (Receiver)',
-      dateOfManufacturing: '2024-12-01',
-      expiryDate: '2025-12-01',
-      tamperSealNo: 'TS123456791',
-      containerId: 'CON125',
-      deliveryStatus: 'Shipped',
-      lockStatus: 'locked',
-    },
-    {
-      urn: 'URN123459',
-      batchNumber: 'BN7891',
-      drugName: 'Aspirin',
-      quantity: 500,
-      manufacturer: 'XYZ Pharma',
-      endUser: 'Jane Doe (Receiver)',
-      dateOfManufacturing: '2024-12-01',
-      expiryDate: '2025-12-01',
-      tamperSealNo: 'TS123456792',
-      containerId: 'CON126',
-      deliveryStatus: 'Shipped',
-      lockStatus: 'unlocked',
-    },
-  ],
 };
 
 const BatchDetail = () => {
   const { batchNumber } = useParams();
-  const [batch, setBatch] = useState(null);
+  const [batch, setBatch] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Simulate fetching data from the backend
     setTimeout(() => {
       setBatch(batchData[batchNumber] || []);
       setLoading(false);
-    }, 1500); // Simulated delay for data fetching
+    }, 1500);
   }, [batchNumber]);
 
-  const [deliveryStatus, setDeliveryStatus] = useState('');
-  const [statusMessage, setStatusMessage] = useState('');
 
-  // Handle update of delivery status
-  const handleUpdateStatus = (containerId) => {
-    const updatedBatch = batch.map(item => {
-      if (item.containerId === containerId && item.deliveryStatus === 'Shipped') {
-        item.deliveryStatus = 'Delivered';
-      }
-      return item;
-    });
-
-    setBatch(updatedBatch);
-    setStatusMessage(`Batch with Container ID ${containerId} marked as delivered.`);
+  const handleContainerClick = (containerId) => {
+    navigate(`/container/${containerId}`);
   };
 
-  if (loading) {
-    return <div className="loading">Loading...</div>;
-  }
+  if (loading) return <LoadingPage/>;
 
   return (
-    <div className="container my-5">
+    <div className="container-fluid my-5" style={{minHeight: '70vh'}}>
+      <div className='text-start'>
+        <button className='btn btn-primary my-2' onClick={()=>window.location.href=`/`}><i className='bi bi-arrow-left'></i> Batch page</button>
+      </div>
       <div className="card shadow-sm">
         <div className="card-header bg-primary text-white">
-          <h4>Batch Details - Receiver</h4>
+          <h4>Batch Details</h4>
         </div>
         <div className="card-body">
-          {batch && batch.length > 0 ? (
+          {batch.length > 0 ? (
             <>
-              {/* Common Batch Information (display only once for the batch) */}
-              <div className="row mb-3">
-                <div className="col-md-6">
-                  <h3 className='text-primary'>Batch Information</h3>
-                    <div className='ms-2'>
-                        <p className=""><strong>Batch Number:</strong> {batch[0].batchNumber}</p>
-                        <p className=""><strong>URN:</strong> {batch[0].urn}</p>
-                        <p className=""><strong>Manufacturer:</strong> {batch[0].manufacturer}</p>
-                        <p className=""><strong>End User:</strong> {batch[0].endUser}</p>
-                    </div>
-                </div>
-              </div>
+              <h4 className='text-primary my-3'>Batch Information</h4>
+              <p><strong>Batch Number:</strong> {batch[0].batchNumber}</p>
+              <p><strong>URN:</strong> {batch[0].urn}</p>
+              <p><strong>Manufacturer:</strong> {batch[0].manufacturer}</p>
+              <p><strong>Receiver:</strong> {batch[0].endUser}</p>
 
-              {/* Container-specific details for each container */}
-              {batch.map((item) => (
-                <div key={item.containerId} className="row mb-3">
-                    <hr/>
-                  {/* Additional Details (Container ID, Delivery Status, Lock Status, etc.) */}
-                  <div className="col-md-6">
-                    <ul className="list-group">
-                      <li className="list-group-item"><strong>Drug Name:</strong> {item.drugName}</li>
-                      <li className="list-group-item"><strong>Quantity:</strong> {item.quantity}</li>
-                      <li className="list-group-item"><strong>Date of Manufacturing:</strong> {item.dateOfManufacturing}</li>
-                      <li className="list-group-item"><strong>Expiry Date:</strong> {item.expiryDate}</li>
-                      <li className="list-group-item"><strong>Tamper Seal No:</strong> {item.tamperSealNo}</li>
-                      <li className="list-group-item"><strong>Container ID:</strong> {item.containerId}</li>
-                      <li className="list-group-item"><strong>Delivery Status:</strong> {item.deliveryStatus}</li>
-                      <li className="list-group-item"><strong>Lock Status:</strong> {item.lockStatus}</li>
-                    </ul>
-                  </div>
-
-                  {/* Delivery Status Update Button */}
-                  <div className="col-md-6 d-flex align-items-center justify-content-center">
+              <h5 className="mt-4 text-primary my-3">Containers</h5>
+              <ul className="list-group">
+                {batch.map((item) => (
+                  <li
+                    key={item.containerId}
+                    className="list-group-item d-flex justify-content-between align-items-center"
+                    onClick={() => handleContainerClick(item.containerId)}
+                    role='button'
+                  >
+                    <span style={{ cursor: 'pointer' }}>
+                      <strong>Container ID:</strong> {item.containerId} - {item.drugName}
+                    </span>
                     <button
-                      className={`btn ${item.lockStatus === 'locked' ? 'btn-success' : 'btn-danger'}`}
-                      onClick={() => handleUpdateStatus(item.containerId)}
+                      className={`btn btn-${item.lockStatus === 'locked' ? 'success' : 'danger'}`}
+                      disabled={item.deliveryStatus === 'Delivered'}
                     >
-                      Update Status
+                      {item.lockStatus === 'locked' ? 'Locked' : 'UnLocked'}
                     </button>
-                  </div>
-                </div>
-              ))}
+                  </li>
+                ))}
+              </ul>
             </>
           ) : (
-            <div>No batch data available.</div>
-          )}
-
-          {/* Status Message */}
-          {statusMessage && (
-            <div className="mt-3 alert alert-info">
-              {statusMessage}
-            </div>
+            <p>No data available for this batch.</p>
           )}
         </div>
       </div>

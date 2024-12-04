@@ -16,7 +16,30 @@ const LoginPage = () => {
     e.preventDefault();
     const formErrors = validateForm();
     if (Object.keys(formErrors).length === 0) {
-      alert("Login successful!");
+
+      fetch(`${process.env.REACT_APP_BACKEND_URL}/login`, {
+        method: 'POST',
+        headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({username, password}),
+          credentials: 'include'
+      })
+      .then(res=>res.json())
+      .then(data=>{
+          if(data.success){
+              alert(data.message)
+              window.location.href="/"
+          }
+          else{
+              alert(data.message)
+          }
+      })
+      .catch(err=>{
+          console.log('Trouble in connecting to the Server: ',err)
+          alert("Trouble in connecting to the Server! Please try again later.")
+      })
+
     } else {
       setErrors(formErrors);
     }
@@ -36,6 +59,7 @@ const LoginPage = () => {
               id="username"
               className={`form-control ${errors.username ? "is-invalid" : ""}`}
               value={username}
+              placeholder="Enter your username"
               onChange={(e) => setUsername(e.target.value)}
             />
             {errors.username && (
@@ -51,6 +75,7 @@ const LoginPage = () => {
               id="password"
               className={`form-control ${errors.password ? "is-invalid" : ""}`}
               value={password}
+              placeholder="Enter your password"
               onChange={(e) => setPassword(e.target.value)}
             />
             {errors.password && (
