@@ -7,6 +7,7 @@ const CreateContainer = () => {
   const { currentUser } = useContext(Dcontext);
 
   const [formData, setFormData] = useState({
+    id: "",
     urn: currentUser.urn.trim().toLowerCase(),
     receiver: "",
     containerId: "",
@@ -16,6 +17,7 @@ const CreateContainer = () => {
     manufacturingDate: "",
     expiryDate: "",
     otherDrugName: "",
+    deliveryStatus: ""
   });
 
   const [errors, setErrors] = useState({});
@@ -50,10 +52,17 @@ const CreateContainer = () => {
         setFetchedDevice(null);
         alert("Error connecting to the server, Please try again later");
       });
+
+
+      fetch('http://localhost:4000/api/containers')
+      .then(res=>res.json())
+      .then(data=>console.log('data: ',data))
+      .catch(err=>console.log('error:',err))
   }, []);
 
   const validateForm = () => {
     const newErrors = {};
+    if (!formData.id.trim()) newErrors.id = "Batch ID is required.";
     if (!formData.receiver.trim()) newErrors.receiver = "Receiver is required.";
     if (!formData.containerId.trim()) newErrors.containerId = "Container ID is required.";
     if (!formData.tamperSealNo.trim()) newErrors.tamperSealNo = "Tamper Seal Number is required.";
@@ -65,6 +74,7 @@ const CreateContainer = () => {
     if (!formData.manufacturingDate)
       newErrors.manufacturingDate = "Manufacturing Date is required.";
     if (!formData.expiryDate) newErrors.expiryDate = "Expiry Date is required.";
+    if (!formData.deliveryStatus) newErrors.deliveryStatus = "Delivery Status is required.";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -74,7 +84,7 @@ const CreateContainer = () => {
     e.preventDefault();
     if (validateForm()) {
 
-      fetch(`${process.env.REACT_APP_BACKEND_URL}/create-container`, {
+      fetch(`${process.env.REACT_APP_BACKEND_URL}/add-container`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -87,6 +97,7 @@ const CreateContainer = () => {
           alert(data.message);
           if (data.success) {
             setFormData({
+                id: "",
                 urn: currentUser.urn.trim().toLowerCase(),
                 receiver: "",
                 containerId: "",
@@ -96,6 +107,7 @@ const CreateContainer = () => {
                 manufacturingDate: "",
                 expiryDate: "",
                 otherDrugName: "",
+                deliveryStatus: ""
               })
             window.location.href="/"
           }
@@ -111,7 +123,8 @@ const CreateContainer = () => {
     }
   };
 
-  console.log("formData",formData)
+  console.log(formData)
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -139,6 +152,18 @@ const CreateContainer = () => {
             readOnly
             className="form-control-plaintext"
           />
+        </div>
+
+        <div className="mb-3">
+          <label className="form-label fw-bold">Batch ID</label>
+          <input
+            type="text"
+            name="id"
+            value={formData.id}
+            onChange={handleChange}
+            className="form-control"
+          />
+          {errors.id && <p className="text-danger">{errors.id}</p>}
         </div>
 
         <div className="mb-3">
@@ -251,6 +276,23 @@ const CreateContainer = () => {
             className="form-control"
           />
           {errors.expiryDate && <p className="text-danger">{errors.expiryDate}</p>}
+        </div>
+
+        <div className="mb-3">
+          <label className="form-label fw-bold">Delivery Status</label>
+          <select
+            name="deliveryStatus"
+            value={formData.deliveryStatus}
+            onChange={handleChange}
+            className="form-select"
+          >
+            <option value="" disabled>Select delivery status</option>
+            <option value="shipped" disabled={currentUser.role!=='manufacturer'}>Shipped</option>
+            <option value="crossedcheckpoint2" disabled={currentUser.role!=='checkpoint1'}>Crossed Checkpoint 1</option>
+            <option value="crossedcheckpoint2" disabled={currentUser.role!=='checkpoint1'}>Crossed Checkpoint 2</option>
+            <option value="delivered" disabled={currentUser.role!=='receiver'}>Delivered</option>
+          </select>
+          {errors.deliveryStatus && <p className="text-danger">{errors.deliveryStatus}</p>}
         </div>
 
         <button type="submit" className="btn btn-primary w-100 my-2">
