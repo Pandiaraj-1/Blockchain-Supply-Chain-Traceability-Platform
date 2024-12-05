@@ -39,7 +39,6 @@ function DataContext(props) {
 
     },[])
 
-    console.log(currentUser)
 
     useEffect(()=>{
         if(currentUser!==null){
@@ -51,28 +50,28 @@ function DataContext(props) {
                 setIsCheckpoint1(false)
                 setIsCheckpoint2(false)
             }
-            else if(currentUser.role==='Manufacturer'){
+            else if(currentUser.role==='manufacturer'){
                 setIsAdmin(false)
                 setIsManufacturer(true)
                 setIsReceiver(false)
                 setIsCheckpoint1(false)
                 setIsCheckpoint2(false)
             }
-            else if(currentUser.role==='Receiver'){
+            else if(currentUser.role==='receiver'){
                 setIsAdmin(false)
                 setIsManufacturer(false)
                 setIsReceiver(true)
                 setIsCheckpoint1(false)
                 setIsCheckpoint2(false)
             }
-            else if(currentUser.role==='Checkpoint 1'){
+            else if(currentUser.role==='checkpoint1'){
                 setIsAdmin(false)
                 setIsManufacturer(false)
                 setIsReceiver(false)
                 setIsCheckpoint1(true)
                 setIsCheckpoint2(false)
             }
-            else if(currentUser.role==='Checkpoint 2'){
+            else if(currentUser.role==='checkpoint2'){
                 setIsAdmin(false)
                 setIsManufacturer(false)
                 setIsReceiver(false)
@@ -89,7 +88,6 @@ function DataContext(props) {
             setIsCheckpoint2(false)
         }
     }, [currentUser])
-
 
 
     const data ={currentUser, isAuth, isAdmin, isManufacturer, isReceiver, isCheckpoint1, isCheckpoint2}

@@ -7,6 +7,7 @@ const Header = () => {
 
     const {isManufacturer, isAdmin, isAuth} = useContext(Dcontext)
 
+
     const handleNavCollapse = () => {
         const navBar = document.getElementById('navbarNav');
         if (navBar && navBar.classList.contains('show')) {
@@ -61,22 +62,22 @@ const Header = () => {
                                 Dashboard
                             </Link>
                         </li>
-                        {isManufacturer&&<li className="nav-item">
+                        {isManufacturer===true&&<li className="nav-item">
                             <Link to="/create-batch" className="nav-link" onClick={handleNavCollapse}>
                                 Create Batch
                             </Link>
                         </li>}
-                        {isAdmin&&<li className="nav-item">
+                        {isAdmin===true&&<li className="nav-item">
                             <Link to="/create-user" className="nav-link" onClick={handleNavCollapse}>
                                 Create User
                             </Link>
                         </li>}
-                        {isAdmin&&<li className="nav-item">
+                        {isAdmin===true&&<li className="nav-item">
                             <Link to="/user-list" className="nav-link" onClick={handleNavCollapse}>
                                 Users
                             </Link>
                         </li>}
-                        {isAdmin&&<li className="nav-item">
+                        {isAdmin===true&&<li className="nav-item">
                             <Link to="/device-list" className="nav-link" onClick={handleNavCollapse}>
                                 Devices
                             </Link>

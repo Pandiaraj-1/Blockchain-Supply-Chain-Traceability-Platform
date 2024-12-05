@@ -133,7 +133,7 @@ const DeviceDetails = () => {
                         <p><strong>Field1 (LDR):</strong> {selectedFeed.field1}</p>
                         <p><strong>Field2 (Force Sensor):</strong> {selectedFeed.field2}</p>
                         <p><strong>Field3 (Vibration Sensor):</strong> {selectedFeed.field3}</p>
-                        <p><strong>Field4 (Temperature):</strong> {selectedFeed.field4}</p>
+                        <p><strong>Field4 (Temperature in Celsius):</strong> {selectedFeed.field4}°C</p>
                         <p><strong>Field5 (Humidity):</strong> {selectedFeed.field5}</p>
                         <p><strong>Field6 (Latitude):</strong> {selectedFeed.field6}</p>
                         <p><strong>Field7 (Longitude):</strong> {selectedFeed.field7}</p>

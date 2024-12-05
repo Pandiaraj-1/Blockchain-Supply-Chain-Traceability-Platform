@@ -28,7 +28,6 @@ const DeviceList = () => {
   const navigate = useNavigate();
   const [fetchedDevices, setFetchedDevices] = useState(null)
   const [lockStatus, setLockStatus] = useState(null)
-
   useEffect(()=>{
     fetch(`${process.env.REACT_APP_BACKEND_URL}/fetch-devices`, {
         method: 'GET',

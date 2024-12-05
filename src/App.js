@@ -7,7 +7,7 @@ import CreateBatch from './components/pages/CreateBatch'
 import NotFound from './components/pages/Notfound';
 import Checkpoint from './components/pages/Checkpoint';
 import BatchList from './components/pages/BatchList';
-import BatchDetail from './components/pages/BatchDetail';
+import BatchDetail from './components/pages/backup/BatchDetail';
 import ContainerDetail from './components/pages/ContainerDetail';
 import CreateUser from './components/pages/CreateUser';
 import UserList from './components/pages/UserList';
@@ -18,6 +18,7 @@ import { useContext } from 'react';
 import { Dcontext } from './context/DataContext';
 import LoadingPage from './components/pages/Loading';
 import AccessDenied from './components/pages/AccessDenied';
+import CreateContainer from './components/pages/CreateContainer';
 
 function App() {
 
@@ -45,10 +46,9 @@ function App() {
           <Route path='/batch/:batchNumber' element={isAuth?<BatchDetail/>:<LoadingPage/>}/>
           <Route path='/container/:containerId' element={isAuth?<ContainerDetail/>:<LoadingPage/>}/>
 
-          <Route path='/create-batch' element={isManufacturer?<CreateBatch/>:<AccessDenied/>}/>
+          <Route path='/create-batch' element={isManufacturer?<CreateContainer/>:<AccessDenied/>}/>
 
-          <Route path='/checkpoint' element={(isCheckpoint1&&isCheckpoint2)?<Checkpoint/>:<AccessDenied/>}/>
-          {/* <Route path='/checkpoint' element={<Checkpoint/>}/> */}
+          <Route path='/checkpoint' element={(isCheckpoint1===true||isCheckpoint2===true)?<Checkpoint/>:<AccessDenied/>}/>
 
 
           <Route path='/create-user' element={(isAuth&&isAdmin)?<CreateUser/>:<AccessDenied/>}/>

@@ -84,7 +84,7 @@ const UserDetail = () => {
   },[])
   
 
-  console.log('Updated User Data:', formData);
+  console.log('form Data:', formData);
 
   if (fetchedUser===null) {
     return <LoadingPage/>;
@@ -154,14 +154,14 @@ const UserDetail = () => {
                     onChange={handleChange}
                     required
                   >
-                    <option value="Admin">Admin</option>
-                    <option value="Manufacturer">Manufacturer</option>
-                    <option value="Receiver">Receiver</option>
-                    <option value="Checkpoint1">Checkpoint 1</option>
-                    <option value="Checkpoint2">Checkpoint 2</option>
+                    <option value="admin">Admin</option>
+                    <option value="manufacturer">Manufacturer</option>
+                    <option value="receiver">Receiver</option>
+                    <option value="checkpoint1">Checkpoint 1</option>
+                    <option value="checkpoint2">Checkpoint 2</option>
                   </select>
                 </div>
-                {formData.role === 'Manufacturer' && (
+                {formData.role === 'manufacturer' && (
                   <div className="mb-3">
                     <label htmlFor="manufacturerUrn" className="form-label">Manufacturer URN</label>
                     <input
@@ -169,7 +169,7 @@ const UserDetail = () => {
                       id="manufacturerUrn"
                       name="manufacturerUrn"
                       className="form-control"
-                      value={formData.manufacturerUrn || ''}
+                      value={formData.urn || ''}
                       onChange={handleChange}
                     />
                   </div>

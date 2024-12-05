@@ -1,5 +1,7 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Dcontext } from '../../context/DataContext';
+import LoadingPage from './Loading';
 
 // Dummy data for batches
 const batchList = [
@@ -9,7 +11,7 @@ const batchList = [
     drugName: 'Paracetamol',
     containerId: 'CON123',
     deliveryStatus: 'Shipped',
-    lockStatus: 'locked', // Can be 'locked' or 'unlocked'
+    lockStatus: 'locked',
   },
   {
     urn: 'URN123457',
@@ -22,6 +24,45 @@ const batchList = [
 ];
 
 const BatchList = () => {
+  const {isManufacturer} = useContext(Dcontext)
+  const [batches, setBatches] = useState(null)
+
+  useEffect(()=>{
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/fetch-container`, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json',
+        },
+        credentials: 'include'
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.success){
+            setBatches(data.Batches)
+
+        }
+        else{
+            alert(data.message)
+        }
+    })
+    .catch(err=>{
+        console.log('Trouble in connecting to the Server: ',err)
+        alert("Trouble in connecting to the Server! Please try again later.")
+    })
+
+  },[])
+
+  const convertTime = (timeStamp) => {
+    const dateObj = new Date(timeStamp);
+
+    const date = dateObj.toLocaleDateString();
+    const time = dateObj.toLocaleTimeString();
+
+    return `${date+', '+time}`
+  }
+
+
+  console.log('Batchess:',batches)
 
   
 
@@ -29,37 +70,49 @@ const BatchList = () => {
 
   // Function to handle row click (redirect to batch details)
   const handleRowClick = (batchNumber) => {
-    navPage(`/batch/${batchNumber}`)
+    navPage(`/container/${batchNumber}`)
   };
 
-  return (
-    <div className="container my-5" style={{minHeight: '70vh'}}>
-      <h2 className='text-center text-primary'>Batch List</h2>
-      <table className="table table-bordered mt-3">
-        <thead>
-          <tr>
-            <th>Batch Number</th>
-            <th>Drug Name</th>
-            <th>Container ID</th>
-            <th>Delivery Status</th>
-            <th>Lock Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {batchList.map((batch, index) => (
-            <tr key={index} onClick={() => handleRowClick(batch.batchNumber)} style={{ cursor: 'pointer' }}>
-              <td>{batch.batchNumber}</td>
-              <td>{batch.drugName}</td>
-              <td>{batch.containerId}</td>
-              <td>{batch.deliveryStatus}</td>
-              <td className={`${batch.lockStatus === 'locked' ? 'bg-success' : 'bg-danger'} fw-bold`}>{batch.lockStatus}
-              </td>
+  if(batches===null){
+    return <LoadingPage/>
+  }
+  else{
+    return (
+      <div className="container my-5" style={{minHeight: '70vh'}}>
+        <h2 className='text-center text-primary'>Batch List</h2>
+        {(isManufacturer&&isManufacturer===true)&&<div className='text-end'>
+          <button className='my-2 btn btn-primary' onClick={()=>window.location.href="/create-batch"}>Create Batch</button>
+        </div>}
+        <table className="table table-bordered mt-3">
+          <thead>
+            <tr>
+              <th>Batch Id</th>
+              <th>Created at</th>
+              <th>Manufacturer</th>
+              <th>Delivery Status</th>
+              <th>Lock Status</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+          </thead>
+          <tbody>
+            {batches.length===0&&<tr>
+              <td className='text-center' colSpan={5}>No Batches found!</td>
+            </tr>}
+            {batches.map((batch, index) => (
+              <tr key={index} onClick={() => handleRowClick(batch.id)} style={{ cursor: 'pointer' }}>
+                <td>{batch.id}</td>
+                <td>{convertTime(batch.createdAt)}</td>
+                <td>{batch.urn}</td>
+                <td>{batch.status}</td>
+                <td className={`${batch.lockStatus === 'locked' ? 'bg-success' : 'bg-danger'} fw-bold`}>{batch.lockStatus}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
 };
 
 export default BatchList;
