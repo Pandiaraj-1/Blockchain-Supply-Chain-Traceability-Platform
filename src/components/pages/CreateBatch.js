@@ -106,7 +106,8 @@ const CreateContainer = () => {
   };
 
   const createBatch = () => {
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/create-batch`, {
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/enroll-container`, {
+    // fetch(`${process.env.REACT_APP_BACKEND_URL}/create-batch`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

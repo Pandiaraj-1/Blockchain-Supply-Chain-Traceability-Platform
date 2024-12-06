@@ -28,27 +28,29 @@ const BatchList = () => {
   const [batches, setBatches] = useState(null)
 
   useEffect(()=>{
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/fetch-container`, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-        },
-        credentials: 'include'
-    })
-    .then(res=>res.json())
-    .then(data=>{
-        if(data.success){
-            setBatches(data.Batches)
 
-        }
-        else{
-            alert(data.message)
-        }
-    })
-    .catch(err=>{
-        console.log('Trouble in connecting to the Server: ',err)
-        alert("Trouble in connecting to the Server! Please try again later.")
-    })
+
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/getAllContainers`, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+      },
+      credentials: 'include'
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    console.log('Return data: ',data)
+    if(data.success){
+      setBatches(data.containers)
+    }
+    else{
+      alert(data.message)
+    }
+  })
+  .catch(err=>{
+      console.log('Trouble in connecting to the Server: ',err)
+      alert("Trouble in connecting to the Server! Please try again later.")
+  })
 
   },[])
 
@@ -62,8 +64,6 @@ const BatchList = () => {
   }
 
 
-  console.log('Batchess:',batches)
-
   
 
   const navPage = useNavigate();
@@ -72,6 +72,8 @@ const BatchList = () => {
   const handleRowClick = (batchNumber) => {
     navPage(`/container/${batchNumber}`)
   };
+
+  console.log(batches)
 
   if(batches===null){
     return <LoadingPage/>
@@ -94,13 +96,13 @@ const BatchList = () => {
             </tr>
           </thead>
           <tbody>
-            {batches.length===0&&<tr>
+            {batches&&batches.length===0&&<tr>
               <td className='text-center' colSpan={5}>No Batches found!</td>
             </tr>}
-            {batches.map((batch, index) => (
+            {batches&&batches.map((batch, index) => (
               <tr key={index} onClick={() => handleRowClick(batch.id)} style={{ cursor: 'pointer' }}>
                 <td>{batch.id}</td>
-                <td>{convertTime(batch.createdAt)}</td>
+                <td>{batch.timestamp}</td>
                 <td>{batch.urn}</td>
                 <td>{batch.status}</td>
                 <td className={`${batch.lockStatus === 'locked' ? 'bg-success' : 'bg-danger'} fw-bold`}>{batch.lockStatus}

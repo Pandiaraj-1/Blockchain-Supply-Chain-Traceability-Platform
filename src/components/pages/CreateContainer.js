@@ -84,7 +84,7 @@ const CreateContainer = () => {
     e.preventDefault();
     if (validateForm()) {
 
-      fetch(`${process.env.REACT_APP_BACKEND_URL}/add-container`, {
+      fetch(`${process.env.REACT_APP_BACKEND_URL}/createContainer`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

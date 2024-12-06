@@ -45,20 +45,19 @@ const ContainerDetail = () => {
   console.log(container)
   useEffect(() => {
     if(containerId){
-      fetch(`${process.env.REACT_APP_BACKEND_URL}/fetch-container-data`, {
+      fetch(`${process.env.REACT_APP_BACKEND_URL}/getContainerById`, {
         method: 'POST',
         headers: {
           "Content-type": "application/json"
         },
         credentials: 'include',
-        body: JSON.stringify({containerId})
+        body: JSON.stringify({id:containerId})
       })
       .then(res=>res.json())
       .then(data=>{
-        console.log('Data fetched:',data)
 
         if(data.success){
-          setContainer(data.Batch)
+          setContainer(data.container)
         }
         else{
           alert(data.message)
@@ -72,13 +71,13 @@ const ContainerDetail = () => {
   }, [containerId]);
 
   const handleUpdateStatus = () => {
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/update-status`, {
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/update-container`, {
       method: 'POST',
       headers: {
         "Content-type": "application/json"
       },
       credentials: 'include',
-      body: JSON.stringify({containerId: containerId})
+      body: JSON.stringify({formData: container})
     })
     .then(res=>res.json())
     .then(data=>{
@@ -130,7 +129,7 @@ const ContainerDetail = () => {
             }
             {
               isCheckpoint2===true&&(
-                <button className={`btn btn-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'primary'}`} disabled={(isCheckpoint2===true&&container.status==='crossedcheckpoint2')||container.status==='crossedcheckpoint2'} onClick={handleUpdateStatus}>Mark Checkpoint 2</button>
+                <button className={`btn btn-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'primary'}`} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleUpdateStatus}>Mark Checkpoint 2</button>
               )
             }
             {

@@ -5,7 +5,7 @@ import { Dcontext } from '../../context/DataContext';
 
 const Header = () => {
 
-    const {isManufacturer, isAdmin, isAuth} = useContext(Dcontext)
+    const {isManufacturer, isAdmin, isAuth, currentUser} = useContext(Dcontext)
 
 
     const handleNavCollapse = () => {
@@ -38,6 +38,10 @@ const Header = () => {
               console.log('Trouble in connecting to the Server: ',err)
               alert("Trouble in connecting to the Server! Please try again later.")
           })
+    }
+
+    if(isAdmin===null || isManufacturer===null || isAuth===null || currentUser===null){
+        return <div>Loading</div>
     }
 
     return (
@@ -94,6 +98,9 @@ const Header = () => {
                     </ul>
                 </div>
             </div>
+            <div className='text-end w-100 mx-1'>
+                    <p><b> {currentUser.role}:</b> {currentUser.username}</p>
+                </div>
         </nav>
     );
 };
