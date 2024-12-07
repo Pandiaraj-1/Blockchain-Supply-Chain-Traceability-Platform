@@ -70,6 +70,8 @@ const ContainerDetail = () => {
     }
   }, [containerId]);
 
+  console.log('ccc:',container)
+
   const handleUpdateStatus = () => {
     fetch(`${process.env.REACT_APP_BACKEND_URL}/update-container`, {
       method: 'POST',

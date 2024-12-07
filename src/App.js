@@ -19,6 +19,8 @@ import { Dcontext } from './context/DataContext';
 import LoadingPage from './components/pages/Loading';
 import AccessDenied from './components/pages/AccessDenied';
 import CreateContainer from './components/pages/CreateContainer';
+import CreateDrugData from './components/pages/CreateDrug';
+import DrugList from './components/pages/DrugList';
 
 function App() {
 
@@ -47,6 +49,7 @@ console.log('app: ',isAuth, isAdmin, currentUser)
           <Route path='/container/:containerId' element={isAuth?<ContainerDetail/>:<LoadingPage/>}/>
 
           <Route path='/create-batch' element={isManufacturer?<CreateContainer/>:<AccessDenied/>}/>
+          <Route path='/drugs' element={isManufacturer?<CreateDrugData/>:<AccessDenied/>}/>
 
           <Route path='/checkpoint' element={(isCheckpoint1===true||isCheckpoint2===true)?<Checkpoint/>:<AccessDenied/>}/>
 
@@ -54,6 +57,7 @@ console.log('app: ',isAuth, isAdmin, currentUser)
           <Route path='/create-user' element={(isAuth&&isAdmin)?<CreateUser/>:<AccessDenied/>}/>
           <Route path='/user-list' element={(isAuth&&isAdmin)?<UserList/>:<AccessDenied/>}/>
           <Route path='/user/:userId' element={(isAuth&&isAdmin)?<UserDetail/>:<AccessDenied/>}/>
+          <Route path='/drug-list' element={(isAuth&&isAdmin)?<DrugList/>:<AccessDenied/>}/>
           <Route path='/device-list' element={(isAuth&&isAdmin)?<DeviceList/>:<AccessDenied/>}/>
           <Route path='/devices/:deviceId' element={(isAuth&&isAdmin)?<DeviceDetail/>:<AccessDenied/>}/>
 

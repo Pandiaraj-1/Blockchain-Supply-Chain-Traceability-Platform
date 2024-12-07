@@ -73,6 +73,11 @@ const Header = () => {
                                     Create Batch
                                 </Link>
                             </li>}
+                            {isManufacturer===true&&<li className="nav-item">
+                                <Link to="/drugs" className="nav-link" onClick={handleNavCollapse}>
+                                    Drugs
+                                </Link>
+                            </li>}
                             {isAdmin===true&&<li className="nav-item">
                                 <Link to="/create-user" className="nav-link" onClick={handleNavCollapse}>
                                     Create User
@@ -86,6 +91,11 @@ const Header = () => {
                             {isAdmin===true&&<li className="nav-item">
                                 <Link to="/device-list" className="nav-link" onClick={handleNavCollapse}>
                                     Devices
+                                </Link>
+                            </li>}
+                            {isAdmin===true&&<li className="nav-item">
+                                <Link to="/drug-list" className="nav-link" onClick={handleNavCollapse}>
+                                    Drugs
                                 </Link>
                             </li>}
                             <li className="nav-item">

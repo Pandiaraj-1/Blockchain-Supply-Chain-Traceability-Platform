@@ -138,6 +138,7 @@ const DeviceDetails = () => {
                         <p><strong>Field6 (Latitude):</strong> {selectedFeed.field6}</p>
                         <p><strong>Field7 (Longitude):</strong> {selectedFeed.field7}</p>
                         <p><strong>Field8 (Lock Status):</strong> {selectedFeed.field8 === "1.00000" ? "Locked" : "Unlocked"}</p>
+                        <button className="btn btn-outline-primary" onClick={()=>window.open(`https://www.google.com/maps?q=${selectedFeed.field6},${selectedFeed.field7}`)}>View in map</button>
                       </div>
                       <div className="modal-footer">
                         <button

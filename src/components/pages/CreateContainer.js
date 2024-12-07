@@ -31,7 +31,6 @@ const CreateContainer = () => {
     "Chemical - N-Acetyl Anthranilic Acid",
     "Chemical - 4-Anilino-N-phenethylpiperidine",
     "Chemical - N-Phenethyl-4-Piperidone (NPP)",
-    "Other",
   ];
 
   useEffect(() => {
@@ -52,12 +51,6 @@ const CreateContainer = () => {
         setFetchedDevice(null);
         alert("Error connecting to the server, Please try again later");
       });
-
-
-      fetch('http://localhost:4000/api/containers')
-      .then(res=>res.json())
-      .then(data=>console.log('data: ',data))
-      .catch(err=>console.log('error:',err))
   }, []);
 
   const validateForm = () => {
@@ -186,7 +179,7 @@ const CreateContainer = () => {
             onChange={handleChange}
             className="form-select"
           >
-            <option value="" disabled>Select Drug name</option>
+            <option value="" disabled>Select IOT Device Id</option>
             {fetchedDevice && (
               <option value={fetchedDevice.id}>
                 {`${fetchedDevice.id} - ${fetchedDevice.name}`}
