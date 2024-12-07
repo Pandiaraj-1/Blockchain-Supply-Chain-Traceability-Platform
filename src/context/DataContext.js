@@ -27,10 +27,12 @@ function DataContext(props) {
                 setCurrentUser(data.User)
             }
             else{
+                // setCurrentUser([])
                 setIsAuth(false)
             }
         })
         .catch(err=>{
+            // setCurrentUser([])
             setIsAuth(false)
             console.log('Trouble in connecting to the Server: ',err)
             alert("Trouble in connecting to the Server! Please try again later.")

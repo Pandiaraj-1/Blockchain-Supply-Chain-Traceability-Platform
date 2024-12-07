@@ -22,10 +22,10 @@ import CreateContainer from './components/pages/CreateContainer';
 
 function App() {
 
-  const {isAuth, isAdmin, isManufacturer, isCheckpoint1, isCheckpoint2} = useContext(Dcontext)
+  const {isAuth, isAdmin, isManufacturer, isCheckpoint1, isCheckpoint2, currentUser} = useContext(Dcontext)
 
-
-  if(isAuth===null&&isAdmin===null){
+console.log('app: ',isAuth, isAdmin, currentUser)
+  if(isAuth===null||isAdmin===null){
     return(
       <div>
         <Header/>
@@ -36,7 +36,7 @@ function App() {
   }
   else{
     return (
-      <div className='container-fluid p-0'>
+      <div className='container-fluid p-0 position-relative'>
         <Header/>
         <Routes>
           <Route path='/login' element={<LoginPage/>}/>
@@ -60,6 +60,9 @@ function App() {
           <Route path='*' element={<NotFound/>}/>
         </Routes>
         <Footer/>
+        {currentUser!==null&&<div className='position-fixed bottom-0 end-0 bg-primary p-1 rounded'>
+          <p className='m-0'><b>{currentUser.role}:</b> {currentUser.username}</p>
+        </div>}
       </div>
     );
   }
