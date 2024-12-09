@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import LoadingOverlay from './ResponseWaiting';
 
 const CreateUser = () => {
   const [formData, setFormData] = useState({
@@ -12,6 +13,7 @@ const CreateUser = () => {
     manufacturerUrn: '',
   });
   const [showPassword, setShowPassword] = useState(false);
+  const [loader, setLoader] = useState(false)
   const [errors, setErrors] = useState({});
 
   // Validate email format
@@ -52,9 +54,13 @@ const CreateUser = () => {
 
 
   const handleSubmit = (e) => {
+    setLoader(true)
     e.preventDefault();
 
-    if (!validateForm()) return;
+    if (!validateForm()){
+      setLoader(false)
+      return;
+    }
 
     console.log('User data submitted:', formData);
 
@@ -68,6 +74,7 @@ const CreateUser = () => {
     })
     .then(res=>res.json())
     .then(data=>{
+        setLoader(false)
         if(data.success){
             alert(data.message)
             window.location.href="/user-list"
@@ -77,6 +84,7 @@ const CreateUser = () => {
         }
     })
     .catch(err=>{
+        setLoader(false)
         console.log('Trouble in connecting to the Server: ',err)
         alert("Trouble in connecting to the Server! Please try again later.")
     })
@@ -229,6 +237,7 @@ const CreateUser = () => {
           </form>
         </div>
       </div>
+      <LoadingOverlay isVisible={loader}/>
     </div>
   );
 };

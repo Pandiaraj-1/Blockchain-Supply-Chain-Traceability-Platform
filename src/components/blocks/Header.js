@@ -5,7 +5,7 @@ import { Dcontext } from '../../context/DataContext';
 
 const Header = () => {
 
-    const {isManufacturer, isAdmin, isAuth, currentUser} = useContext(Dcontext)
+    const {isManufacturer, isAdmin, isAuth} = useContext(Dcontext)
 
 
     const handleNavCollapse = () => {
@@ -39,8 +39,6 @@ const Header = () => {
               alert("Trouble in connecting to the Server! Please try again later.")
           })
     }
-
-    console.log("test: ",isAdmin,isManufacturer, isAuth, currentUser)
 
     if(isAdmin===null || isManufacturer===null || isAuth===null){
         return <div>Loading</div>

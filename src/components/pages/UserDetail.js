@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import LoadingPage from './Loading';
+import LoadingOverlay from './ResponseWaiting';
 
 // Mock user data for demonstration
 // const users = [
@@ -14,6 +15,7 @@ const UserDetail = () => {
   const { userId } = useParams();
   
   const [fetchedUser, setFetchedUser] = useState(null)
+  const [loader, setLoader] = useState(false)
 
   // Find the user by userId
 //   const user = users.find((u) => u.userId === userId);
@@ -27,6 +29,7 @@ const UserDetail = () => {
 
   // Handle form submission (for now, just log the data)
   const handleSubmit = (e) => {
+    setLoader(true)
     e.preventDefault();
     console.log('Updated User Data:', formData);
     if(formData.id===Number(userId) && formData.fullname!=='' && formData.username!=='' && formData.email!=='' && formData.contact!=='' && formData.role!==''){
@@ -40,17 +43,20 @@ const UserDetail = () => {
         })
         .then(res=>res.json())
         .then(data=>{
+            setLoader(false)
             alert(data.message)
             if(data.success){
                 window.location.href="/user-list"
             }
         })
         .catch(err=>{
+            setLoader(false)
             console.log('Trouble in connecting to the Server: ',err)
             alert("Trouble in connecting to the Server! Please try again later.")
         })
     }
     else{
+        setLoader(false)
         alert('Please provide all details!')
     }
 
@@ -200,6 +206,7 @@ const UserDetail = () => {
               </form>
             </div>
           </div>
+          <LoadingOverlay isVisible={loader}/>
         </div>
     );
   }

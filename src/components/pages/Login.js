@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import LoadingOverlay from "./ResponseWaiting";
 
 const LoginPage = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const [loader, setLoader] = useState(true)
 
   const validateForm = () => {
     const newErrors = {};
@@ -13,6 +15,7 @@ const LoginPage = () => {
   };
 
   const handleSubmit = (e) => {
+    setLoader(true)
     e.preventDefault();
     const formErrors = validateForm();
     if (Object.keys(formErrors).length === 0) {
@@ -27,6 +30,7 @@ const LoginPage = () => {
       })
       .then(res=>res.json())
       .then(data=>{
+        setLoader(false)
           if(data.success){
               alert(data.message)
               window.location.href="/"
@@ -36,11 +40,13 @@ const LoginPage = () => {
           }
       })
       .catch(err=>{
+        setLoader(false)
           console.log('Trouble in connecting to the Server: ',err)
           alert("Trouble in connecting to the Server! Please try again later.")
       })
 
     } else {
+      setLoader(false)
       setErrors(formErrors);
     }
   };
@@ -87,6 +93,7 @@ const LoginPage = () => {
           </button>
         </form>
       </div>
+      <LoadingOverlay isVisible={loader}/>
     </div>
   );
 };

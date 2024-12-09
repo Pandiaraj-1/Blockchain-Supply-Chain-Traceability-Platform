@@ -39,7 +39,6 @@ const BatchList = () => {
   })
   .then(res=>res.json())
   .then(data=>{
-    console.log('Return data: ',data)
     if(data.success){
       setBatches(data.containers)
     }
@@ -73,7 +72,6 @@ const BatchList = () => {
     navPage(`/container/${batchNumber}`)
   };
 
-  console.log(batches)
 
   if(batches===null){
     return <LoadingPage/>

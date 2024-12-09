@@ -1,6 +1,7 @@
 import React, { useContext, useState, useEffect } from "react";
 import { Dcontext } from "../../context/DataContext";
 import LoadingPage from "./Loading";
+import LoadingOverlay from "./ResponseWaiting";
 
 const CreateContainer = () => {
   const [fetchedDevice, setFetchedDevice] = useState(null);
@@ -22,6 +23,7 @@ const CreateContainer = () => {
 
   const [errors, setErrors] = useState({});
   const [isOtherDrug, setIsOtherDrug] = useState(false);
+  const [loader, setLoader] = useState(false)
 
   const drugOptions = [
     "Chemical – Acetic Anhydride",
@@ -74,6 +76,7 @@ const CreateContainer = () => {
   };
 
   const handleSubmit = (e) => {
+    setLoader(true)
     e.preventDefault();
     if (validateForm()) {
 
@@ -87,6 +90,7 @@ const CreateContainer = () => {
       })
         .then((res) => res.json())
         .then((data) => {
+          setLoader(false)
           alert(data.message);
           if (data.success) {
             setFormData({
@@ -106,12 +110,14 @@ const CreateContainer = () => {
           }
         })
         .catch((err) => {
+          setLoader(false)
           console.log("Trouble in connecting to the Server: ", err);
           alert("Trouble in connecting to the Server! Please try again later.");
         });
 
     }
     else{
+        setLoader(false)
         alert("Please provide all details!")
     }
   };
@@ -292,6 +298,7 @@ const CreateContainer = () => {
           Submit
         </button>
       </form>
+      <LoadingOverlay isVisible={loader} />
     </div>
   );
 };

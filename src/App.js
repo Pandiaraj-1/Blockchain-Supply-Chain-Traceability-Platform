@@ -3,7 +3,6 @@ import Header from './components/blocks/Header';
 import './css/App.css';
 import Footer from './components/blocks/Footer';
 import LoginPage from './components/pages/Login';
-import CreateBatch from './components/pages/CreateBatch'
 import NotFound from './components/pages/Notfound';
 import Checkpoint from './components/pages/Checkpoint';
 import BatchList from './components/pages/BatchList';
@@ -26,7 +25,6 @@ function App() {
 
   const {isAuth, isAdmin, isManufacturer, isCheckpoint1, isCheckpoint2, currentUser} = useContext(Dcontext)
 
-console.log('app: ',isAuth, isAdmin, currentUser)
   if(isAuth===null||isAdmin===null){
     return(
       <div>
