@@ -166,7 +166,7 @@ const CreateContainer = () => {
         </div>
 
         <div className="mb-3">
-          <label className="form-label fw-bold">Receiver/ End User</label>
+          <label className="form-label fw-bold">Receiver/ End User's username</label>
           <input
             type="text"
             name="receiver"
