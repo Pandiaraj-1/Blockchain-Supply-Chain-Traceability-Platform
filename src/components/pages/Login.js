@@ -5,7 +5,7 @@ const LoginPage = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
-  const [loader, setLoader] = useState(true)
+  const [loader, setLoader] = useState(false)
 
   const validateForm = () => {
     const newErrors = {};
