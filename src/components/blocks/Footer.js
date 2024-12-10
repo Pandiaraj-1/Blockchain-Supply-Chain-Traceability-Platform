@@ -30,9 +30,8 @@ const Footer = () => {
                         Drug Tracker
                     </span>
                 </div>
-                <p>© 2024 SAN Technovation. All Rights Reserved.</p>
-                <p>No-14/1, VSM complex, Kanjikovil Road, Perundurai, Erode, Tamil Nadu, India - 638052</p>
-                <p>Phone: +91 95001 73908</p>
+                <p>© 2024 TechCrafters. All Rights Reserved.</p>
+                <p>Nehru college, Coimbatore, Tamil Nadu, India.</p>
             </div>
         </footer>
     );

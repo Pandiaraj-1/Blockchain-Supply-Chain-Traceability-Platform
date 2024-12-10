@@ -52,7 +52,7 @@ const UserList = () => {
             <div className="card-header bg-primary text-white">
               <h4>User List</h4>
             </div>
-            <div className="card-body">
+            <div className="card-body table-responsive">
               <table className="table table-bordered">
                 <thead className="table-light">
                   <tr>

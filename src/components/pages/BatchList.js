@@ -78,37 +78,39 @@ const BatchList = () => {
   }
   else{
     return (
-      <div className="container my-5" style={{minHeight: '70vh'}}>
+      <div className="container-fluid my-5" style={{minHeight: '70vh'}}>
         <h2 className='text-center text-primary'>Batch List</h2>
         {(isManufacturer&&isManufacturer===true)&&<div className='text-end'>
           <button className='my-2 btn btn-primary' onClick={()=>window.location.href="/create-batch"}>Create Batch</button>
         </div>}
-        <table className="table table-bordered mt-3">
-          <thead>
-            <tr>
-              <th>Batch Id</th>
-              <th>Created at</th>
-              <th>Manufacturer</th>
-              <th>Delivery Status</th>
-              <th>Lock Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {batches&&batches.length===0&&<tr>
-              <td className='text-center' colSpan={5}>No Batches found!</td>
-            </tr>}
-            {batches&&batches.map((batch, index) => (
-              <tr key={index} onClick={() => handleRowClick(batch.id)} style={{ cursor: 'pointer' }}>
-                <td>{batch.id}</td>
-                <td>{batch.timestamp}</td>
-                <td>{batch.urn}</td>
-                <td>{batch.status}</td>
-                <td className={`${batch.lockStatus === 'locked' ? 'bg-success' : 'bg-danger'} fw-bold`}>{batch.lockStatus}
-                </td>
+        <div className='table-responsive'>
+          <table className="table table-bordered mt-3">
+            <thead>
+              <tr>
+                <th>Batch Id</th>
+                <th>Created at</th>
+                <th>Manufacturer</th>
+                <th>Delivery Status</th>
+                <th>Lock Status</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {batches&&batches.length===0&&<tr>
+                <td className='text-center' colSpan={5}>No Batches found!</td>
+              </tr>}
+              {batches&&batches.map((batch, index) => (
+                <tr key={index} onClick={() => handleRowClick(batch.id)} style={{ cursor: 'pointer' }}>
+                  <td>{batch.id}</td>
+                  <td>{batch.timestamp}</td>
+                  <td>{batch.urn}</td>
+                  <td>{batch.status}</td>
+                  <td className={`${batch.lockStatus === 'locked' ? 'bg-success' : 'bg-danger'} fw-bold`}>{batch.lockStatus}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     );
   }

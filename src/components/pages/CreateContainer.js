@@ -140,7 +140,7 @@ const CreateContainer = () => {
 
   return (
     <div className="container mt-4">
-      <h2 className="text-center mb-4">Create Container</h2>
+      <h2 className="text-center mb-4">Create Batch</h2>
       <form onSubmit={handleSubmit} className="needs-validation">
         <div className="mb-3">
           <label className="form-label fw-bold">Manufacturer URN</label>

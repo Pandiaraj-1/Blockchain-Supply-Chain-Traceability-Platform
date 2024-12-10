@@ -70,7 +70,7 @@ const DeviceList = () => {
             <div className="card-header bg-primary text-white">
               <h4>Available Devices</h4>
             </div>
-            <div className="card-body">
+            <div className="card-body table-responsive">
               <table className="table table-bordered">
                 <thead>
                   <tr>
@@ -85,7 +85,7 @@ const DeviceList = () => {
                         fetchedDevices&&
                         <tr>
                             <td>{fetchedDevices.channel.id}</td>
-                            <td className={`${lockStatus===true?'text-success':'text-danger'} fw-bold`}>{lockStatus===true?'Locked':'UnLocked'}</td>
+                            <td className={`${lockStatus===true?'text-success':'text- '} fw-bold`}>{lockStatus===true?'Locked':'UnLocked'}</td>
                             <td>{fetchedDevices.feeds.splice(-1)[0].created_at}</td>
                             <td>
                                 <button

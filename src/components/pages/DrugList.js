@@ -50,26 +50,28 @@ const DrugList = () => {
               <h5 className="bg-primary textlight d-inline px-2">URN: {record.urn}</h5>
               <ul>
                 <li><strong>Timestamp:</strong> {new Date(record.timestamp * 1000).toLocaleString()}</li>
-                <li className="w-100 text-wrap"><p className="text-wrap d-inline"><strong>Data Hash:</strong> {record.dataHash}</p></li>
+                <li className="w-100 text-wrap"><p className="text-wrap d-inline" style={{wordWrap: "break-word"}}><strong>Data Hash:</strong> {record.dataHash}</p></li>
               </ul>
 
-              {/* Drug Names and Quantities displayed in a table */}
-              <table className="table table-striped">
-                <thead>
-                  <tr>
-                    <th>Drug Name</th>
-                    <th>Quantity</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {record.drugNames.map((name, index) => (
-                    <tr key={index}>
-                      <td>{name}</td>
-                      <td>{record.drugQuantities[index]}</td>
+              <div className="table-responsive">
+                {/* Drug Names and Quantities displayed in a table */}
+                <table className="table table-striped">
+                  <thead>
+                    <tr>
+                      <th>Drug Name</th>
+                      <th>Quantity</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {record.drugNames.map((name, index) => (
+                      <tr key={index}>
+                        <td>{name}</td>
+                        <td>{record.drugQuantities[index]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <p><strong>Total Quantity:</strong> {record.totalQuantity}</p>
             </div>
           ))

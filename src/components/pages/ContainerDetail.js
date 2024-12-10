@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Dcontext } from '../../context/DataContext';
 import LoadingPage from './Loading';
+import LoadingOverlay from './ResponseWaiting';
 
 // const containerData = {
 //   CON123: {
@@ -41,6 +42,7 @@ const ContainerDetail = () => {
 
   const { containerId } = useParams();
   const [container, setContainer] = useState(null);
+  const [loader, setLoader] = useState(false)
 
   console.log(container)
   useEffect(() => {
@@ -73,6 +75,7 @@ const ContainerDetail = () => {
   console.log('ccc:',container)
 
   const handleUpdateStatus = () => {
+    setLoader(true)
     fetch(`${process.env.REACT_APP_BACKEND_URL}/update-container`, {
       method: 'POST',
       headers: {
@@ -83,6 +86,7 @@ const ContainerDetail = () => {
     })
     .then(res=>res.json())
     .then(data=>{
+      setLoader(false)
         if(data.success){
             alert(data.message)
             window.location.reload()
@@ -92,10 +96,40 @@ const ContainerDetail = () => {
         }
     })
     .catch(err=>{
+      setLoader(false)
         console.log('Trouble in connecting to the Server: ',err)
         alert("Trouble in connecting to the Server! Please try again later.")
     })
   };
+
+
+  const handleReportSubmission = () =>{
+    setLoader(true)
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/reportcheckpoint`, {
+      method: 'POST',
+      headers: {
+        "Content-type": "application/json"
+      },
+      credentials: 'include',
+      body: JSON.stringify({formData: container})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+      setLoader(false)
+        if(data.success){
+            alert(data.message)
+            window.location.reload()
+        }
+        else{
+            alert(data.message)
+        }
+    })
+    .catch(err=>{
+      setLoader(false)
+        console.log('Trouble in connecting to the Server: ',err)
+        alert("Trouble in connecting to the Server! Please try again later.")
+    })
+  }
 
 
   if (!container||isAuth===null) return <LoadingPage/>;
@@ -107,7 +141,7 @@ const ContainerDetail = () => {
       </div>
       <div className="card shadow-sm">
         <div className="card-header bg-primary text-white">
-          <h4>Container Details</h4>
+          <h4>Batch Details</h4>
         </div>
         <div className="card-body">
             <p><strong>Batch Number:</strong> {container.id}</p>
@@ -124,23 +158,38 @@ const ContainerDetail = () => {
             <p className={`${container.lockStatus==='locked'?'text-success':'text-danger'} fw-bold`}><strong className='text-dark'>Lock Status:</strong> {container.lockStatus}</p>
 
 
-            {
-              isCheckpoint1===true&&(
-                <button className={`btn btn-${container.status === 'crossedcheckpoint1' ? 'secondary' : 'primary'}`} disabled={(isCheckpoint1===true&&container.status==='crossedcheckpoint1')||container.status==='crossedcheckpoint1'} onClick={handleUpdateStatus}>Mark Checkpoint 1</button>
-              )
-            }
-            {
-              isCheckpoint2===true&&(
-                <button className={`btn btn-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'primary'}`} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleUpdateStatus}>Mark Checkpoint 2</button>
-              )
-            }
-            {
-              isReceiver===true&&(
-                <button className={`btn btn-${container.status === 'delivered' ? 'secondary' : 'primary'}`} disabled={(isReceiver===true)&&container.status==='delivered'} onClick={handleUpdateStatus}>Mark as Delivered</button>
-              )
-            }
+            <div className='d-flex justify-content-center align-tems-center flex-wrap gap-2'>
+                {
+                  isCheckpoint1===true&&(
+                    <button className={`btn btn-${container.status === 'crossedcheckpoint1' ? 'secondary' : 'primary'}`} disabled={(isCheckpoint1===true&&container.status==='crossedcheckpoint1')||container.status==='crossedcheckpoint1'} onClick={handleUpdateStatus}>Mark Checkpoint 1</button>
+                  )
+                }
+                {
+                  isCheckpoint2===true&&(
+                    <button className={`btn btn-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'primary'}`} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleUpdateStatus}>Mark Checkpoint 2</button>
+                  )
+                }
+                {
+                  isReceiver===true&&(
+                    <button className={`btn btn-${container.status === 'delivered' ? 'secondary' : 'primary'}`} disabled={(isReceiver===true)&&container.status==='delivered'} onClick={handleUpdateStatus}>Mark as Delivered</button>
+                  )
+                }
+                
+                {
+                  isCheckpoint1===true&&(
+                    <button className={`btn btn-outline-${container.status === 'crossedcheckpoint1' ? 'secondary' : 'danger'}`} disabled={(isCheckpoint1===true&&container.status==='crossedcheckpoint1')||container.status==='crossedcheckpoint1'} onClick={handleReportSubmission}>Report Malfunction</button>
+                  )
+                }
+                {
+                  isCheckpoint2===true&&(
+                    <button className={`btn btn-outline-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'danger'}`} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleReportSubmission}>Report Malfunction</button>
+                  )
+                }
+            </div>
+
         </div>
       </div>
+      <LoadingOverlay isVisible={loader} />
     </div>
   );
 };
