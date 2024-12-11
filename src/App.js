@@ -57,7 +57,7 @@ function App() {
           <Route path='/user/:userId' element={(isAuth&&isAdmin)?<UserDetail/>:<AccessDenied/>}/>
           <Route path='/drug-list' element={(isAuth&&isAdmin)?<DrugList/>:<AccessDenied/>}/>
           <Route path='/device-list' element={(isAuth&&isAdmin)?<DeviceList/>:<AccessDenied/>}/>
-          <Route path='/devices/:deviceId' element={(isAuth&&isAdmin)?<DeviceDetail/>:<AccessDenied/>}/>
+          <Route path='/devices/:deviceId' element={(isAuth)?<DeviceDetail/>:<AccessDenied/>}/>
 
           <Route path='*' element={<NotFound/>}/>
         </Routes>

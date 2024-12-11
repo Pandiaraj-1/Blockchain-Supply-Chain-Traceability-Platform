@@ -65,7 +65,7 @@ const DeviceList = () => {
   }
   else{
     return (
-        <div className="container my-5">
+        <div className="container my-5" style={{minHeight: '70vh'}}>
           <div className="card shadow-sm">
             <div className="card-header bg-primary text-white">
               <h4>Available Devices</h4>

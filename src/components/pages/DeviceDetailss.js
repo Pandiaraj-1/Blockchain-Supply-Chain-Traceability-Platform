@@ -42,9 +42,11 @@ const DeviceDetails = () => {
     .then(data=>{
         if(data.success){
             setDeviceInfo(data.deviceData)
+            console.log('data received: ',data.deviceData)
         }
         else{
             setDeviceInfo([])
+            console.log("received data: ",data)
         }
         console.log('fetched devies: ',data.deviceData)
     })
@@ -64,7 +66,9 @@ const DeviceDetails = () => {
     }
   },[deviceInfo])
 
-  console.log('dataa:',feeds)
+  console.log('deviceInfo:',deviceInfo)
+  console.log('feeds:',feeds)
+  console.log('channel:',channel)
 
     if(deviceInfo===null||channel===null||feeds===null){
         return <LoadingPage/>

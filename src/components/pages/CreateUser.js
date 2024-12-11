@@ -106,7 +106,7 @@ const CreateUser = () => {
   
 
   return (
-    <div className="container my-5">
+    <div className="container my-5" style={{minHeight: '70vh'}}>
       <div className="card shadow-sm">
         <div className="card-header bg-primary text-white">
           <h4>Create New User</h4>

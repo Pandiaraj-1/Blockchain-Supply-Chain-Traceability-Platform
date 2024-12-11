@@ -37,7 +37,7 @@ const DrugList = () => {
   }
 
   return (
-    <div className="container mt-5">
+    <div className="container mt-5" style={{minHeight: '70vh'}}>
       <h3 className="text-primary">Latest Drug Data</h3>
       {errorMessage && <div className="alert alert-danger">{errorMessage}</div>}
 

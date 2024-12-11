@@ -44,7 +44,7 @@ const UserList = () => {
   }
   else{
     return (
-        <div className="container-fluid my-5">
+        <div className="container-fluid my-5" style={{minHeight: '70vh'}}>
             <div className='text-end'>
                 <button className='btn btn-primary my-2' onClick={()=>window.location.href="/create-user"}>Create User</button>
             </div>

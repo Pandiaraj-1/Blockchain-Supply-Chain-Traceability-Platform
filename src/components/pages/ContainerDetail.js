@@ -148,7 +148,7 @@ const ContainerDetail = () => {
             <p><strong>URN:</strong> {container.urn}</p>
             <p><strong>Manufacturer:</strong> {container.manufacturer}</p>
             <p><strong>Receiver:</strong> {container.receiver}</p>
-            <p><strong>Container ID:</strong> {container.containerId}</p>
+            <p className='text-info' role='button' onClick={()=>window.location.href="/devices/2774098"}><strong className='text-dark'>Container ID:</strong> {container.containerId}</p>
             <p><strong>Drug Name:</strong> {container.drugName}</p>
             <p><strong>Quantity:</strong> {container.quantity}</p>
             <p><strong>Date of Manufacturing:</strong> {container.manufacturingDate}</p>
