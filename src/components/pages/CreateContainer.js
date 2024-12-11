@@ -36,7 +36,7 @@ const CreateContainer = () => {
   ];
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/fetch-devices`, {
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/fetch-devices-info`, {
       method: "GET",
       credentials: "include",
     })
@@ -54,6 +54,8 @@ const CreateContainer = () => {
         alert("Error connecting to the server, Please try again later");
       });
   }, []);
+
+  
 
   const validateForm = () => {
     const newErrors = {};

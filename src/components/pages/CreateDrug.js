@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Dcontext } from "../../context/DataContext";
 import LoadingPage from "./Loading";
+import LoadingOverlay from "./ResponseWaiting";
 
 const CreateDrugData = () => {
   const { currentUser, isManufacturer } = useContext(Dcontext);
@@ -9,6 +10,7 @@ const CreateDrugData = () => {
   const [drugList, setDrugList] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [loader, setLoader] = useState(false)
 
   const [drugInfo, setDrugInfo] = useState(null);
 
@@ -101,12 +103,14 @@ const CreateDrugData = () => {
   
 
   const handleSubmit = async (e) => {
+    setLoader(true)
     e.preventDefault();
     setErrorMessage("");
     setSuccessMessage("");
 
     if (!urn || drugList.length === 0) {
       setErrorMessage("Please provide a URN and add at least one drug.");
+      setLoader(false)
       return;
     }
 
@@ -123,6 +127,7 @@ const CreateDrugData = () => {
 
     if (drugNames.length === 0) {
       setErrorMessage("Please add at least one drug with a valid quantity.");
+      setLoader(false)
       return;
     }
 
@@ -140,6 +145,7 @@ const CreateDrugData = () => {
     })
       .then((res) => res.json())
       .then((data) => {
+        setLoader(false)
         alert(data.message);
         if (data.success) {
           setSuccessMessage("Drug data added successfully!");
@@ -151,6 +157,7 @@ const CreateDrugData = () => {
         }
       })
       .catch((err) => {
+        setLoader(false)
         console.log("Trouble in connecting to the Server: ", err);
         alert("Trouble in connecting to the Server! Please try again later.");
       });
@@ -224,6 +231,7 @@ const CreateDrugData = () => {
           </form>
         </div>
       </div>
+      <LoadingOverlay isVisible={loader}/>
     </div>
   );
 };
