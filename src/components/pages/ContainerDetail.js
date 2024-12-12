@@ -43,6 +43,7 @@ const ContainerDetail = () => {
   const { containerId } = useParams();
   const [container, setContainer] = useState(null);
   const [loader, setLoader] = useState(false)
+  const [note, setNote] = useState('')
 
   console.log(container)
   useEffect(() => {
@@ -102,16 +103,23 @@ const ContainerDetail = () => {
     })
   };
 
+  console.log("Note: ",note)
+
 
   const handleReportSubmission = () =>{
     setLoader(true)
+    if(note===''){
+      alert('Please enter a Note!')
+      setLoader(false)
+      return
+    }
     fetch(`${process.env.REACT_APP_BACKEND_URL}/reportcheckpoint`, {
       method: 'POST',
       headers: {
         "Content-type": "application/json"
       },
       credentials: 'include',
-      body: JSON.stringify({formData: container})
+      body: JSON.stringify({formData: container, note: note})
     })
     .then(res=>res.json())
     .then(data=>{
@@ -144,6 +152,25 @@ const ContainerDetail = () => {
           <h4>Batch Details</h4>
         </div>
         <div className="card-body">
+
+        <div className='text-end'>
+          {
+            isCheckpoint1===true&&(
+              <button className={`btn btn-${container.status === 'crossedcheckpoint1' ? 'secondary' : 'primary'}`} style={{height: 'max-content'}} disabled={(isCheckpoint1===true&&container.status==='crossedcheckpoint1')||container.status==='crossedcheckpoint1'} onClick={handleUpdateStatus}>Mark Checkpoint 1</button>
+            )
+          }
+          {
+            isCheckpoint2===true&&(
+              <button className={`btn btn-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'primary'}`} style={{height: 'max-content'}} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleUpdateStatus}>Mark Checkpoint 2</button>
+            )
+          }
+          {
+            isReceiver===true&&(
+              <button className={`btn btn-${container.status === 'delivered' ? 'secondary' : 'primary'}`} style={{height: 'max-content'}} disabled={(isReceiver===true)&&container.status==='delivered'} onClick={handleUpdateStatus}>Mark as Delivered</button>
+            )
+          }
+      </div>
+
             <p><strong>Batch Number:</strong> {container.id}</p>
             <p><strong>URN:</strong> {container.urn}</p>
             <p><strong>Manufacturer:</strong> {container.manufacturer}</p>
@@ -157,32 +184,39 @@ const ContainerDetail = () => {
             <p><strong>Delivery Status:</strong> {container.status}</p>
             <p className={`${container.lockStatus==='locked'?'text-success':'text-danger'} fw-bold`}><strong className='text-dark'>Lock Status:</strong> {container.lockStatus}</p>
 
+            <div className='my-2'>
+              {
+                isCheckpoint1===true&&(
+                  <div className='d-flex flex-wrap justify-content-center align-items-center gap-2 col-12'>
+                    <textarea className="border border-secondary rounded orm-control col-10 col-md-8 col-lg-6 col-xl-4 " placeholder="Note of Malfunction" id="floatingTextarea" row={1} required value={note} onChange={(e)=>setNote(e.target.value)}></textarea>
+                    <button className={`btn btn-outline-${container.status === 'crossedcheckpoint1' ? 'secondary' : 'danger'}`} disabled={(isCheckpoint1===true&&container.status==='crossedcheckpoint1')||container.status==='crossedcheckpoint1'} onClick={handleReportSubmission}>Report Malfunction</button>
+                  </div>
+                )
+              }
+              {
+                isCheckpoint2===true&&(
+                  <div className='d-flex flex-wrap justify-content-center align-items-center gap-2 col-12'>
+                    <textarea className="border border-secondary rounded orm-control col-10 col-md-8 col-lg-6 col-xl-4 " placeholder="Note of Malfunction" id="floatingTextarea" row={1} required value={note} onChange={(e)=>setNote(e.target.value)}></textarea>
+                    <button className={`btn btn-outline-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'danger'}`} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleReportSubmission}>Report Malfunction</button>
+                  </div>
+                )
+              }
+            </div>
 
-            <div className='d-flex justify-content-center align-tems-center flex-wrap gap-2'>
+            <div className='text-center mt-4'>
                 {
                   isCheckpoint1===true&&(
-                    <button className={`btn btn-${container.status === 'crossedcheckpoint1' ? 'secondary' : 'primary'}`} disabled={(isCheckpoint1===true&&container.status==='crossedcheckpoint1')||container.status==='crossedcheckpoint1'} onClick={handleUpdateStatus}>Mark Checkpoint 1</button>
+                    <button className={`btn btn-${container.status === 'crossedcheckpoint1' ? 'secondary' : 'primary'}`} style={{height: 'max-content'}} disabled={(isCheckpoint1===true&&container.status==='crossedcheckpoint1')||container.status==='crossedcheckpoint1'} onClick={handleUpdateStatus}>Mark Checkpoint 1</button>
                   )
                 }
                 {
                   isCheckpoint2===true&&(
-                    <button className={`btn btn-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'primary'}`} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleUpdateStatus}>Mark Checkpoint 2</button>
+                    <button className={`btn btn-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'primary'}`} style={{height: 'max-content'}} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleUpdateStatus}>Mark Checkpoint 2</button>
                   )
                 }
                 {
                   isReceiver===true&&(
-                    <button className={`btn btn-${container.status === 'delivered' ? 'secondary' : 'primary'}`} disabled={(isReceiver===true)&&container.status==='delivered'} onClick={handleUpdateStatus}>Mark as Delivered</button>
-                  )
-                }
-                
-                {
-                  isCheckpoint1===true&&(
-                    <button className={`btn btn-outline-${container.status === 'crossedcheckpoint1' ? 'secondary' : 'danger'}`} disabled={(isCheckpoint1===true&&container.status==='crossedcheckpoint1')||container.status==='crossedcheckpoint1'} onClick={handleReportSubmission}>Report Malfunction</button>
-                  )
-                }
-                {
-                  isCheckpoint2===true&&(
-                    <button className={`btn btn-outline-${container.status === 'crossedcheckpoint2' ? 'secondary' : 'danger'}`} disabled={(isCheckpoint2===true&&(container.status==='crossedcheckpoint2'||container.status==='shipped'))||container.status==='crossedcheckpoint2'} onClick={handleReportSubmission}>Report Malfunction</button>
+                    <button className={`btn btn-${container.status === 'delivered' ? 'secondary' : 'primary'}`} style={{height: 'max-content'}} disabled={(isReceiver===true)&&container.status==='delivered'} onClick={handleUpdateStatus}>Mark as Delivered</button>
                   )
                 }
             </div>
