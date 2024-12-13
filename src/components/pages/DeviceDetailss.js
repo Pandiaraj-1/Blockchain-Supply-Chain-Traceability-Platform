@@ -82,7 +82,7 @@ const DeviceDetails = () => {
     }
     else{
         return (
-            <div className="container mt-4">
+            <div className="container my-4">
               {/* Channel Details */}
               <div className="card bg-primary text-white mb-4">
                 <div className="card-body">
@@ -105,7 +105,7 @@ const DeviceDetails = () => {
                     style={{ cursor: "pointer" }}
                   >
                     <span>{new Date(feed.created_at).toLocaleString()}</span>
-                    <span className="badge bg-primary">
+                    <span className={`badge ${feed.field8 === "1.00000" ? "bg-success" : "bg-danger"}`}>
                       {feed.field8 === "1.00000" ? "Locked" : "Unlocked"}
                     </span>
                   </li>
@@ -137,11 +137,11 @@ const DeviceDetails = () => {
                         <p><strong>Field1 (LDR):</strong> {selectedFeed.field1}</p>
                         <p><strong>Field2 (Force Sensor):</strong> {selectedFeed.field2}</p>
                         <p><strong>Field3 (Vibration Sensor):</strong> {selectedFeed.field3}</p>
-                        <p><strong>Field4 (Temperature in Celsius):</strong> {selectedFeed.field4}°C</p>
-                        <p><strong>Field5 (Humidity):</strong> {selectedFeed.field5}</p>
-                        <p><strong>Field6 (Latitude):</strong> {selectedFeed.field6}</p>
-                        <p><strong>Field7 (Longitude):</strong> {selectedFeed.field7}</p>
-                        <p><strong>Field8 (Lock Status):</strong> {selectedFeed.field8 === "1.00000" ? "Locked" : "Unlocked"}</p>
+                        {/* <p><strong>Field4 (Temperature in Celsius):</strong> {selectedFeed.field4}°C</p>
+                        <p><strong>Field5 (Humidity):</strong> {selectedFeed.field5}</p> */}
+                        <p><strong>Field4 (Latitude):</strong> {selectedFeed.field6}</p>
+                        <p><strong>Field5 (Longitude):</strong> {selectedFeed.field7}</p>
+                        <p className={`${selectedFeed.field8 === "1.00000" ? "text-success" : "text-danger"}`}><strong className="text-dark">Field6 (Lock Status):</strong> {selectedFeed.field8 === "1.00000" ? "Locked" : "Unlocked"}</p>
                         <button className="btn btn-outline-primary" onClick={()=>window.open(`https://www.google.com/maps?q=${selectedFeed.field6},${selectedFeed.field7}`)}>View in map</button>
                       </div>
                       <div className="modal-footer">

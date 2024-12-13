@@ -171,7 +171,8 @@ const CreateUser = () => {
                   onChange={handleInputChange}
                 >
                   <option value="" disabled>Select Role</option>
-                  <option value="admin">Admin</option>
+                  <option value="admin">Director General, NCB</option>
+                  <option value="admin">Zonal Director, NCB</option>
                   <option value="manufacturer">Manufacturer</option>
                   <option value="receiver">Receiver</option>
                   <option value="checkpoint1">Checkpoint 1</option>

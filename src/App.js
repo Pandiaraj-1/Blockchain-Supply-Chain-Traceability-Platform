@@ -20,6 +20,7 @@ import AccessDenied from './components/pages/AccessDenied';
 import CreateContainer from './components/pages/CreateContainer';
 import CreateDrugData from './components/pages/CreateDrug';
 import DrugList from './components/pages/DrugList';
+import GeoTracking from './components/pages/GeoTracking';
 
 function App() {
 
@@ -45,6 +46,7 @@ function App() {
           <Route path='/batch-list' element={isAuth?<BatchList/>:<LoginPage/>}/>
           <Route path='/batch/:batchNumber' element={isAuth?<BatchDetail/>:<LoadingPage/>}/>
           <Route path='/container/:containerId' element={isAuth?<ContainerDetail/>:<LoadingPage/>}/>
+          <Route path='/geo' element={isAuth?<GeoTracking/>:<LoadingPage/>}/>
 
           <Route path='/create-batch' element={isManufacturer?<CreateContainer/>:<AccessDenied/>}/>
           <Route path='/drugs' element={isManufacturer?<CreateDrugData/>:<AccessDenied/>}/>

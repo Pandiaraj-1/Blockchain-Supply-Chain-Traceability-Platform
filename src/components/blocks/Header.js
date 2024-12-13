@@ -71,6 +71,11 @@ const Header = () => {
                                     Create Batch
                                 </Link>
                             </li>}
+                            {isAuth===true&&<li className="nav-item">
+                                <Link to="/geo" className="nav-link" onClick={handleNavCollapse}>
+                                    Geo
+                                </Link>
+                            </li>}
                             {isManufacturer===true&&<li className="nav-item">
                                 <Link to="/drugs" className="nav-link" onClick={handleNavCollapse}>
                                     Drugs
