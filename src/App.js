@@ -5,6 +5,7 @@ import Footer from './components/blocks/Footer';
 import LoginPage from './components/pages/Login';
 import NotFound from './components/pages/Notfound';
 import Checkpoint from './components/pages/Checkpoint';
+import URNList from './components/pages/URNList'
 import BatchList from './components/pages/BatchList';
 import BatchDetail from './components/pages/backup/BatchDetail';
 import ContainerDetail from './components/pages/ContainerDetail';
@@ -21,6 +22,7 @@ import CreateContainer from './components/pages/CreateContainer';
 import CreateDrugData from './components/pages/CreateDrug';
 import DrugList from './components/pages/DrugList';
 import GeoTracking from './components/pages/GeoTracking';
+import EmailStatus from './components/pages/EmailStatus';
 
 function App() {
 
@@ -42,7 +44,7 @@ function App() {
         <Routes>
           <Route path='/login' element={<LoginPage/>}/>
 
-          <Route path='/' element={isAuth?<BatchList/>:<LoginPage/>}/>
+          <Route path='/' element={isAuth ? (isAdmin ? <URNList /> : <BatchList />) : <LoginPage />} />
           <Route path='/batch-list' element={isAuth?<BatchList/>:<LoginPage/>}/>
           <Route path='/batch/:batchNumber' element={isAuth?<BatchDetail/>:<LoadingPage/>}/>
           <Route path='/container/:containerId' element={isAuth?<ContainerDetail/>:<LoadingPage/>}/>
@@ -60,6 +62,7 @@ function App() {
           <Route path='/drug-list' element={(isAuth&&isAdmin)?<DrugList/>:<AccessDenied/>}/>
           <Route path='/device-list' element={(isAuth&&isAdmin)?<DeviceList/>:<AccessDenied/>}/>
           <Route path='/devices/:deviceId' element={(isAuth)?<DeviceDetail/>:<AccessDenied/>}/>
+          <Route path='/email-status' element={(isAuth&&isAdmin)?<EmailStatus/>:<AccessDenied/>}/>
 
           <Route path='*' element={<NotFound/>}/>
         </Routes>

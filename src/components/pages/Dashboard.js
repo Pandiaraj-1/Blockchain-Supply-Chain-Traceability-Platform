@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 
 function Dashboard() {
   return (
-    <div>
-        <nav>
-            <Link to='/create-batch'>Create Batch</Link>
-        </nav>
+    <div style={{minHeight: '75vh'}}>
+        <div>
+        
+        </div>
     </div>
   )
 }

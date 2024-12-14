@@ -91,9 +91,10 @@ const DeviceDetails = () => {
                   <p><strong>Created At:</strong> {new Date(channel.created_at).toLocaleString()}</p>
                   <p><strong>Name:</strong> {channel.name}</p>
                   <p><strong>Updated At:</strong> {new Date(channel.updated_at).toLocaleString()}</p>
+                  <p className={`${feeds.slice(-1)[0].field8==='1.00000'?'bg-success':'bg-danger'}`}><strong className="text-light">Lock Status:</strong> {feeds.slice(-1)[0].field8==='1.00000'?'Locked':'Unlocked'}</p>
+                  <button className="btn btn-light" onClick={()=>window.open(`https://www.google.com/maps?q=${feeds.splice(-1)[0].field6},${feeds.splice(-1)[0].field7}`)}>View current location</button>
                 </div>
               </div>
-        
               {/* Feeds List */}
               <h5>Feeds</h5>
               <ul className="list-group">
