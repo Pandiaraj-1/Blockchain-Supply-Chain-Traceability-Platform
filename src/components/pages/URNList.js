@@ -79,13 +79,13 @@ const BatchList = () => {
         {(isManufacturer&&isManufacturer===true)&&<div className='text-end'>
           <button className='my-2 btn btn-primary' onClick={()=>window.location.href="/create-batch"}>Create Batch</button>
         </div>}
-        <div className='table-responsive'>
+        <div className='table-responsive m-2'>
           <table className="table table-bordered mt-3">
             <thead>
               <tr>
-                <th>S. No.</th>
-                <th>Manufacture URN</th>
-                <th>Zonal</th>
+                <th className='bg-primary'>S. No.</th>
+                <th className='bg-primary'>Manufacture URN</th>
+                <th className='bg-primary'>Zonal</th>
               </tr>
             </thead>
             <tbody>
